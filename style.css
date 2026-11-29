@@ -1,0 +1,40 @@
+:root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+html, body { height: 100%; margin: 0; background: #fff; color: #000; }
+body { font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "MS PMincho", "Noto Serif JP", serif; }
+.view { height: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; box-sizing: border-box; text-align: center; }
+.view.active { display: flex; }
+h1 { font-size: 1.6rem; font-weight: 400; margin: 0; letter-spacing: 0.05em; }
+input { font: inherit; font-size: 1rem; width: min(320px, 90%); padding: 8px 10px; border: none; border-radius: 0; background: #fff; color: #000; outline: none; text-align: center; }
+
+/* タイプライター表示：完成形の幅を最初から確保し、打った文字がその場に現れるようにする */
+.typewriter { white-space: pre-wrap; }
+.w { white-space: pre; }  /* 英文：単語（と直後の空白）の途中では折り返さない */
+#next { align-items: flex-start; justify-content: flex-start; padding: 0; }  /* 2ページ目は左上に配置 */
+#next h1 { text-align: left; font-size: min(1.1rem, 4.2vw); line-height: 1.4; margin: 2.8em 2.8em 0; }  /* 左揃え・上と左右に2行ぶんの余白 */
+.c { position: relative; display: inline-block; text-align: center; }  /* 幅は完成形で測って固定する */
+.c.p { visibility: hidden; }                       /* まだ出ていない文字（幅だけ確保） */
+.c.s { color: transparent; }                       /* スクランブル中：本来の文字は隠して… */
+.c.s::before {                                     /* …代わりにランダムな文字を同じ位置に重ねる */
+  content: attr(data-s);
+  position: absolute; left: 0; right: 0;
+  text-align: center; color: #000;
+}
+/* 打っている最中だけ出る横棒カーソル（疑似要素なので文字の配置に影響しない） */
+.c.last::after, .c.pre::after {
+  content: "";
+  position: absolute; bottom: 0.05em;
+  width: 0.6em; height: 2px; background: #000;
+  visibility: visible;
+  animation: blink 0.8s step-end infinite;
+}
+.c.last::after { left: 100%; margin-left: 3px; }   /* いま打っている文字の右 */
+.c.pre::after  { right: 100%; margin-right: 3px; } /* 開始前は先頭の左 */
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 2ページ目の右下：BOTの発話と、話しかける入力欄 */
+#talk { position: fixed; right: 2.8em; bottom: calc(2.8em + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 0.9em; max-width: min(24em, calc(100% - 5.6em)); font-size: min(1.1rem, 4.2vw); line-height: 1.4; letter-spacing: 0.05em; }
+#bot { margin: 0; text-align: right; }
+#msg { box-sizing: border-box; width: min(15rem, 72vw); padding: 0.2em 0.1em; border: 0; border-bottom: 1px solid #000; border-radius: 0; background: transparent; color: #000; font: inherit; font-size: max(16px, min(1.1rem, 4.2vw)); outline: none; }  /* 16px未満だとiOSが拡大する */
+#msg:focus { border-bottom-width: 2px; }
+#talk:not(.on) #msg { visibility: hidden; }  /* 本文を打ち終えるまでは出さない */
