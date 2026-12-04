@@ -703,8 +703,7 @@
   // この返事は上の表には無いので、BOTが自分から言い出すことは無い。
   var TALK = [
     { hear: 'ばれなきゃ', say: '犯罪じゃないんですよ' },
-    { hear: 'Hello Markov', say: 'No, not this way.', tol: 0.2 }
-  ];
+    { hear: 'Hello Markov', say: 'No,this is not the one I am looking for. Well, I guess I can not blame you for thinking that, and you were so close. But the introductions are already over. I really want to start all over again, from the very beginning.', tol: 0.2 }  ];
 
   // 表記ゆれをならす：全角/半角・大文字小文字・カタカナ/ひらがな・空白や句読点の違いを無視する
   function normalize(s) {
